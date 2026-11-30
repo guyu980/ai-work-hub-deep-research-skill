@@ -231,6 +231,63 @@ def remove_first_h1(markdown: str) -> str:
     return "\n".join(lines)
 
 
+# Recognize bylines made entirely of metadata. A dated opening observation or
+# a quote mixing metadata and analysis stays in the article.
+DATE_VALUE = r"(?:\d{4}-\d{2}-\d{2}|(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日)"
+DATE_LABEL = (r"首版|初版|修订(?:版|日期)?|更新(?:日期)?|日期|研究日期|研究快照|"
+              r"(?:资料|信息|研究|数据)(?:截至|截止)(?:日|日期)?|"
+              r"first edition|edition|revised|published|date|(?:data|information) (?:cutoff|as of)|as of")
+DATE_FIELD = re.compile(rf"(?:(?:{DATE_LABEL})\s*[:：]?\s*)?{DATE_VALUE}(?:\s*(?:修订|更新|版|期))?", re.I)
+SCOPE_FIELD = re.compile(r"(?:研究范围|覆盖范围|覆盖地区|地域|范围|scope|coverage|geography|regions?)\s*[:：]\s*[^。！？!?；;]+", re.I)
+GEO_COMPARISON = re.compile(r"[\w、与及和 ]+市场为主[，,]\s*[\w、与及和 ]+为对照")
+
+
+def is_metadata_line(line: str) -> bool:
+    if re.search(r"(?<=\w)\.\s+\w", line):
+        return False
+    parts = re.split(r"[·｜|；;]", line.replace("**", "").strip().rstrip("。"))
+    return all(DATE_FIELD.fullmatch(part.strip()) or SCOPE_FIELD.fullmatch(part.strip())
+               or GEO_COMPARISON.fullmatch(part.strip())
+               or part.strip().casefold() in {"行业研究", "行业深度研究", "industry research"}
+               for part in parts)
+
+
+def split_cover_metadata(article: str) -> tuple[str, str]:
+    lines = article.lstrip("\n").splitlines()
+    index = 0
+    while index < len(lines):
+        start = index
+        quoted = lines[index].startswith(">")
+        while index < len(lines) and lines[index].strip() and lines[index].startswith(">") == quoted:
+            if not quoted and index > start and is_block_start(lines, index):
+                break
+            index += 1
+        block = lines[start:index]
+        if not all(is_metadata_line(line.removeprefix(">").strip()) for line in block):
+            index = start
+            break
+        while index < len(lines) and not lines[index].strip():
+            index += 1
+    return "\n".join(lines[:index]).strip(), "\n".join(lines[index:])
+
+
+def mentions_cover_date(metadata: str, date: str) -> bool:
+    if not date:
+        return True
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        return date in [part.strip(" >") for part in re.split(r"[\n·｜|；;]", metadata)]
+    year, month, day = map(int, date.split("-"))
+    years = set(re.findall(r"(\d{4})\s*(?:年|-)", metadata))
+    for match in re.finditer(DATE_VALUE, metadata):
+        if match[0] == date:
+            return True
+        chinese = re.fullmatch(r"(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日", match[0])
+        if chinese and (int(chinese[2]), int(chinese[3])) == (month, day):
+            if chinese[1] == str(year) or (not chinese[1] and years == {str(year)}):
+                return True
+    return False
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Render a deep-research Markdown file as local HTML.")
     parser.add_argument("--input", required=True, type=Path)
@@ -255,13 +312,25 @@ def main() -> None:
     title = args.title or first_h1(markdown) or source.stem
     filename_date = re.match(r"^(\d{4}-\d{2}-\d{2})(?=[_ .-]|$)", source.stem)
     cover_date = args.date if args.date is not None else (filename_date[1] if filename_date else "")
-    article_markdown = remove_first_h1(markdown)
-    article_html = markdown_to_html(article_markdown, source.parent, output.parent)
     html = template.read_text(encoding="utf-8")
+    article_markdown = remove_first_h1(markdown)
+    cover_details = "<br>" + escape(cover_date)
+    sidebar_meta = f'<div class="sidebar-meta">{escape(cover_date)}<br>{escape(args.subtitle)}</div>'
+    if "{{COVER_METADATA}}" in html and re.match(r"^#\s+", markdown.lstrip("\n")):
+        metadata, article_markdown = split_cover_metadata(article_markdown)
+        if metadata:
+            rendered = markdown_to_html(metadata, source.parent, output.parent)
+            rendered = rendered.replace("<blockquote>", "").replace("</blockquote>", "")
+            cover_details = "" if mentions_cover_date(metadata, cover_date) else cover_details
+            cover_details += rendered.replace("<p>", "<p data-report-metadata>")
+            sidebar_meta = ""
+    article_html = markdown_to_html(article_markdown, source.parent, output.parent)
     replacements = {
         "{{TITLE}}": escape(title),
         "{{SUBTITLE}}": escape(args.subtitle),
         "{{DATE}}": escape(cover_date),
+        "{{COVER_METADATA}}": cover_details,
+        "{{SIDEBAR_META}}": sidebar_meta,
         "{{SOURCE_SHA256}}": sha256(markdown.encode("utf-8")).hexdigest(),
         "{{ARTICLE_HTML}}": article_html,
     }

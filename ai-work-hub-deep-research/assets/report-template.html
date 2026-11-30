@@ -91,6 +91,7 @@
     .cover-kicker { margin-bottom: 18px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: 0; }
     .report-cover h1 { margin: 0 0 26px; max-width: 16em; color: var(--ink); font-size: 50px; line-height: 1.16; letter-spacing: 0; }
     .report-deck { padding: 17px 20px; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; color: var(--graphite); background: var(--accent-tint); font-size: 15px; line-height: 1.7; }
+    .report-deck p[data-report-metadata] { margin: .35em 0 0; }
     article h1 { margin: 2.2em 0 .7em; color: var(--ink); font-size: 2.1em; line-height: 1.25; letter-spacing: 0; }
     article h2 { margin: 2.6em 0 .8em; padding-top: 1.05em; border-top: 1px solid var(--line); color: var(--ink); font-size: 1.72em; line-height: 1.3; letter-spacing: 0; }
     article h2::before { display: inline-block; width: 4px; height: .9em; margin-right: 10px; border-radius: 1px; background: var(--accent); content: ""; vertical-align: -.03em; }
@@ -172,7 +173,7 @@
       <button class="sidebar-close" id="sidebar-close" type="button" aria-label="关闭目录" title="关闭目录">×</button>
       <div class="eyebrow">AI WORK HUB RESEARCH</div>
       <h2 class="sidebar-title">{{TITLE}}</h2>
-      <div class="sidebar-meta">{{DATE}}<br>{{SUBTITLE}}</div>
+      {{SIDEBAR_META}}
       <div class="toc-label">目录 / CONTENTS</div>
       <nav id="toc"></nav>
     </aside>
@@ -187,7 +188,7 @@
         <header class="report-cover">
           <div class="cover-kicker">AI WORK HUB / DEEP RESEARCH</div>
           <h1>{{TITLE}}</h1>
-          <div class="report-deck">{{SUBTITLE}}<br>{{DATE}}</div>
+          <div class="report-deck">{{SUBTITLE}}{{COVER_METADATA}}</div>
         </header>
 {{ARTICLE_HTML}}
       </article>
