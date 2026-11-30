@@ -250,18 +250,41 @@
       document.getElementById('font-up').addEventListener('click',() => changeFont(1));
       backTop.addEventListener('click',() => window.scrollTo({top:0,behavior:'smooth'}));
       const links = [...toc.querySelectorAll('a')];
-      const observer = new IntersectionObserver(entries => {
-        const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top)[0];
-        if (!visible) return;
-        links.forEach(link => link.classList.toggle('active',link.getAttribute('href') === `#${visible.target.id}`));
-      },{rootMargin:'-12% 0px -76% 0px'});
-      headings.forEach(heading => observer.observe(heading));
+      const headingOffset = headings.length ? parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0 : 0;
+      let activeLink;
+      const updateSection = maxScroll => {
+        if (!headings.length) return;
+        let index = headings.length - 1;
+        if (maxScroll > 0 && scrollY < maxScroll - 1) {
+          while (index > 0 && headings[index].getBoundingClientRect().top > headingOffset + 2) index--;
+        } else {
+          // Several fragment links can land at the same scroll position near the end.
+          const target = article.querySelector(':target')?.closest('h1,h2,h3');
+          if (target && headings.includes(target) && target.getBoundingClientRect().top >= headingOffset - 2) {
+            index = headings.indexOf(target);
+          } else if (maxScroll <= 0) {
+            index = 0;
+          }
+        }
+        const link = links[index];
+        if (link === activeLink) return;
+        activeLink?.classList.remove('active');
+        activeLink?.removeAttribute('aria-current');
+        link.classList.add('active');
+        link.setAttribute('aria-current','location');
+        activeLink = link;
+      };
       const onScroll = () => {
-        const max = document.documentElement.scrollHeight-innerHeight;
+        const max = root.scrollHeight-innerHeight;
+        updateSection(max);
         progress.style.width = `${max > 0 ? scrollY/max*100 : 0}%`;
         backTop.classList.toggle('visible',scrollY > 700);
       };
-      addEventListener('scroll',onScroll,{passive:true}); onScroll();
+      addEventListener('scroll',onScroll,{passive:true});
+      addEventListener('resize',onScroll);
+      addEventListener('hashchange',onScroll);
+      new ResizeObserver(onScroll).observe(article);
+      onScroll();
     })();
   </script>
 </body>
