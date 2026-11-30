@@ -61,6 +61,8 @@ Preserve:
 - dark/light theme and font controls;
 - working relative links to diagrams, models, and source files.
 
+The sidebar uses the report headings as its navigation labels. Use H2 for the main research topics and H3 where readers benefit from jumping to a distinct part of a topic. Keep peer labels parallel and specific. For example, a chapter on storage costs could contain “Write amplification” and “Drive replacement”. Write the finding and its conditions in the body. Let the subject determine which groups exist and inspect the outline at sidebar width.
+
 Render from Markdown using `render_report.py`. Inspect the actual result at desktop and narrow widths, in light and dark themes, and in print preview. Check whether figure labels remain readable, relationships survive resizing, local assets load, and important content is not clipped. Dense figures may need simpler panels or a portrait version; click-to-expand is a supplement, not a substitute for a comprehensible inline figure. Verify heading hierarchy, list numbering, table overflow, focus states and unresolved template tokens.
 
 For interactive/3D companions, exercise the controls at meaningful extremes and a decision-changing boundary, check that output matches the stated formula, and inspect the default view as well as static fallback. Check keyboard controls and reduced-motion behavior where relevant. Report structural validation and actual visual inspection separately; file existence does not prove successful rendering.
