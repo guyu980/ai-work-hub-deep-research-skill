@@ -105,6 +105,66 @@ class ResearchWorkflowTests(unittest.TestCase):
         (self.root / "source with spaces.md").unlink()
         self.assertNotEqual(check("--adapted-html").returncode, 0)
 
+    def render_opening(self, opening, *options):
+        report = self.root / "2042-03-08_fictional_timbers.md"
+        report.write_text(f"# Timber trials\n\n{opening}\n\n## Investment judgment\n"
+                          "The shorter drying cycle saved energy.\n\n## Sources\nTrial log.\n")
+        output = self.root / "reader.html"
+        render = self.run_script("render_report.py", "--input", report, "--output", output,
+                                 "--subtitle", "Drying time", *options)
+        self.assertEqual(render.returncode, 0, render.stdout + render.stderr)
+        check = self.run_script("validate_research.py", "--report", report, "--html", output)
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+        article = output.read_text().split('<article id="article">', 1)[1].split("</article>", 1)[0]
+        cover, body = article.split("</header>", 1)
+        return report, output, cover, body
+
+    def test_revision_and_coverage_appear_once_and_are_validated_on_cover(self):
+        opening = "首版 2042 年 3 月 4 日 · 3 月 8 日修订 · 北岸市场为主，南岸为对照"
+        report, output, cover, body = self.render_opening("> " + opening)
+        self.assertIn("data-report-metadata", cover)
+        self.assertEqual(cover.count(opening), 1)
+        self.assertNotIn("2042-03-08", cover)
+        self.assertNotIn(opening, body)
+        original = output.read_text()
+        for phrase, replacement in (("南岸为对照", "高原为对照"), ("3 月 8 日修订", "3 月 7 日修订"),
+                                    ("The shorter drying cycle saved energy.", "")):
+            with self.subTest(phrase=phrase):
+                output.write_text(original.replace(phrase, replacement))
+                check = self.run_script("validate_research.py", "--report", report, "--html", output)
+                self.assertNotEqual(check.returncode, 0, check.stdout)
+
+    def test_multiline_metadata_preserves_explicit_cover_date_and_cutoff(self):
+        opening = "Information cutoff: 2042-03-02\nCoverage: Northern Coast"
+        report, output, cover, body = self.render_opening(opening, "--date", "2042-03-10")
+        self.assertIn("2042-03-10", cover)
+        for field in opening.splitlines():
+            self.assertEqual(cover.count(field), 1)
+            self.assertNotIn(field, body)
+        output.write_text(output.read_text().replace("2042-03-02", "2042-03-03"))
+        check = self.run_script("validate_research.py", "--report", report, "--html", output)
+        self.assertNotEqual(check.returncode, 0, check.stdout)
+
+    def test_opening_observations_stay_in_the_article(self):
+        for observation in ("2042-03-08 marked the first week that shipments exceeded orders.",
+                            "2042 年 3 月 8 日，试验组的能耗首次低于对照组。",
+                            "Coverage: Northern Coast. The new kiln required half the fuel."):
+            with self.subTest(observation=observation):
+                _, _, cover, body = self.render_opening("> " + observation)
+                self.assertNotIn(observation, cover)
+                self.assertIn(observation, body)
+
+    def test_older_template_preserves_body_metadata(self):
+        template = self.root / "legacy.html"
+        default = (SCRIPTS.parent / "assets" / "report-template.html").read_text()
+        self.assertTrue("{{COVER_METADATA}}" in default, "Default template needs a cover metadata slot")
+        template.write_text(default.replace("{{COVER_METADATA}}", "<br>{{DATE}}")
+                            .replace("{{SIDEBAR_META}}", '<div class="sidebar-meta">{{DATE}}<br>{{SUBTITLE}}</div>'))
+        opening = "首版 2042 年 3 月 4 日 · 3 月 8 日修订 · 北岸市场为主，南岸为对照"
+        _, _, cover, body = self.render_opening("> " + opening, "--template", template)
+        self.assertNotIn(opening, cover)
+        self.assertIn(opening, body)
+
     def test_forecast_retains_evidence_columns_and_accepted_result_on_failure(self):
         source = self.root / "drivers.csv"
         output = self.root / "model.csv"

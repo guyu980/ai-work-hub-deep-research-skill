@@ -199,6 +199,8 @@ class ArticleContent(HTMLParser):
         self.root_tag = root_tag
         self.active = False
         self.skip_until = ""
+        self.in_cover = False
+        self.in_cover_metadata = False
         self.parts: list[str] = []
         self.text_blocks: list[str] = []
         self.targets: list[tuple[str, str]] = []
@@ -224,9 +226,13 @@ class ArticleContent(HTMLParser):
             self.active = True
         if not self.active or self.skip_until:
             return
-        if tag in {"nav", "script", "style", "template"} or (
-            tag == "header" and "report-cover" in (values.get("class") or "").split()
-        ):
+        if tag == "header" and "report-cover" in (values.get("class") or "").split():
+            self.in_cover = True
+        if self.in_cover and not self.in_cover_metadata:
+            if tag != "p" or "data-report-metadata" not in values:
+                return
+            self.in_cover_metadata = True
+        if tag in {"nav", "script", "style", "template"}:
             self.skip_until = tag
         elif tag in self.blocks:
             self.finish_block()
@@ -242,13 +248,19 @@ class ArticleContent(HTMLParser):
             if tag == self.skip_until:
                 self.skip_until = ""
             return
+        if self.in_cover and not self.in_cover_metadata:
+            if tag == "header":
+                self.in_cover = False
+            return
         if self.active and (tag in self.blocks or tag == self.root_tag):
             self.finish_block()
+        if self.in_cover_metadata and tag == "p":
+            self.in_cover_metadata = False
         if tag == self.root_tag:
             self.active = False
 
     def handle_data(self, data: str) -> None:
-        if self.active and not self.skip_until:
+        if self.active and not self.skip_until and (not self.in_cover or self.in_cover_metadata):
             self.parts.append(data)
 
 
