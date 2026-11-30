@@ -1,13 +1,13 @@
 ---
 name: ai-work-hub-deep-research
-description: Produce a source-backed formal industry, technology or thematic study when deep research or a systematic report is explicitly requested. Explain mechanisms plainly with useful diagrams and interactive visuals, develop reasoned views on trends and value capture, and deliver Markdown plus HTML. Ordinary interviews/sources belong to Memory Graph; company updates belong to Diligence.
+description: Produce a source-backed formal industry, technology or thematic study when deep research or a systematic report is explicitly requested. Explain how the technology works, compare real alternatives, and trace evidence from changing industry conditions to adoption and value capture. Deliver Markdown and HTML, with figures where they clarify the finding. Ordinary interviews/sources belong to Memory Graph; company updates belong to Diligence.
 ---
 
 # AI Work Hub Deep Research
 
 ## Scope And Ownership
 
-Answer a defined research or decision question independently. Infer the useful scope, geography, horizon and exclusions from the request; ask only when ambiguity materially changes the work. An explicit deep-research request calls for a substantial professional study. A narrow subject can still require deep analysis; keep its boundary focused without reducing the depth needed to explain it.
+Answer a defined research or decision question independently. Infer the useful scope, geography, horizon and exclusions from the request; ask only when ambiguity materially changes the work. Apply the same professional standard to commissioned and recurring studies. The publication cadence sets the discovery window. Follow a central question back to the historical evidence and across the industry wherever the answer requires it. A narrow subject can still require deep analysis; keep its boundary focused without reducing the depth needed to explain it.
 
 - Project-linked: inherit the latest company judgment/state; output under `项目/<name>/输出文档/03_研究与分析/`, not another running judgment.
 - Standalone: output under `行业研究/<theme>/`.
@@ -31,22 +31,24 @@ Finish when the central questions have been answered at the requested depth, the
 
 1. Read supplied sources, relevant current project files and compact Memory Graph matches.
 2. Frame the important questions, central disagreements and competing explanations using [research-method.md](references/research-method.md). Allocate investigation to their importance and uncertainty, and decide what evidence would distinguish them.
-3. Research the relevant modules below. Prefer original publications, official documents, filings and authoritative reporting; retain attributed company/expert claims without turning every input into a verification task. Develop explanatory figures alongside the argument, rather than decorating a finished text.
+3. Research the relevant modules below. Prefer original publications, official documents, filings and authoritative reporting; retain attributed company/expert claims without turning every input into a verification task. Look beyond the names in the initial sources. Search using the buyer’s task and incumbent process, then follow the observations that could change the comparison. Use [source-and-evidence.md](references/source-and-evidence.md) to widen the evidence base for the weakest important inference.
 4. Reconcile material differences in definition, period, system boundary or assumptions. Synthesize across findings: explain what has changed, which constraint moves next, how customers and competitors respond, and who can retain value. State the current leaning and strongest challenge. Return to research when a consequential conflict, missing mechanism or weak inference remains.
-5. Write and illustrate the analysis for the reader, render HTML unless excluded, then review the argument, explanation and actual visual/interactive output as described below.
+5. Write the analysis, choose the clearest presentation of each finding, render HTML unless excluded, and review the argument and the reader copy.
 6. If it changes a company conclusion, update the same judgment through Diligence. Route reusable changes through Memory Graph's shared writer, revising current synthesis rather than appending every finding.
 
-No default company data room, reproduction, engineering audit or claim-by-claim Evidence Ledger. Quantitative models serve the question; visual explanation is an active part of a substantial technical or industry report, with its form and extent chosen for comprehension.
+No default company data room, reproduction, engineering audit or claim-by-claim Evidence Ledger. Choose models and figures by the relationship the reader needs to understand.
 
 ## Explain And Illustrate
 
 Write for an intelligent reader who need not know the field's vocabulary. Start a difficult mechanism with a concrete task or worked example: what happens, what the new approach changes, why it helps, and what it costs or cannot do. Introduce a necessary technical term after its role is clear. Keep exact distinctions and useful numbers; move specialist detail out of the main explanation when it interrupts understanding. An acronym expansion or glossary does not substitute for explaining the process.
 
-Use [technology-and-competition.md](references/technology-and-competition.md) for technical mechanisms and comparisons, and [html-and-visuals.md](references/html-and-visuals.md) when planning and producing a report. Actively use mechanism drawings, cutaways, step sequences, before/after comparisons, bottleneck maps, value flows and conditional scenario diagrams where they reveal relationships. A substantial report should not default to walls of prose and tables. Choose visual density by explanatory need, without a fixed figure count or a graphic for every section.
+For the mechanism that drives the conclusion, carry the same case through the incumbent and the new approach. Open up the step that changes the outcome. Show what each approach actually does to the input, where the gain comes from, and what happens if the decisive condition changes. Use [technology-and-competition.md](references/technology-and-competition.md) for route and purchasing comparisons.
 
-Use interaction when changing a parameter, revealing a sequence or comparing scenarios helps the reader reason. Use 3D when spatial arrangement, geometry or motion matters and a flat view conceals it. Keep meaningful defaults, readable labels, explicit assumptions and a static explanation or key frames for print and sharing. Use available illustration, plotting, animation and browser capabilities purposefully; do not require a particular optional tool or external service. The [fictional worked example](examples/receipt-workflow.md) demonstrates one text-and-figure explanation, not the scope or depth of a full study; adapt its method, not its subject or layout.
+For an industry study, establish where demand and spending sit across meaningful segments. Develop the contests that explain industry structure. Which specific offers can the same buyer actually choose, who makes or influences the purchase, and who bears delivery and operating costs? Show where a rival would win, how strong the evidence is, and how that changes the view of pricing or profit. Use a segment, transaction, or deployment to test the industry claim and explain how far it travels.
 
-A trend view must explain more than the conditions for success and failure. Compare the plausible explanations, use evidence to favor or qualify one, connect technical change to adoption and bargaining power, and identify what would reverse the view. A view may agree with consensus; its contribution is the reasoning and consequential distinctions. Mark timing as a dependency or uncertainty when evidence cannot support a calendar date.
+Anchor trends in a prior baseline and an observed change. Follow the change through the next constraint to a specific actor’s response and its economic consequence. Explain why this sequence is more likely in one part of the market than another and what observation would change the view. Use timing dependencies where the evidence supports no date.
+
+Select the presentation after identifying the reader’s question. Keep a figure when its spatial layout, scale or interaction makes a relationship easier to grasp or check than prose alone. If its removal costs no understanding, omit it. A worked paragraph or compact table can carry a whole finding, and a report can be complete without illustrations. Use [html-and-visuals.md](references/html-and-visuals.md) for selection, implementation, and inspection. The [fictional worked example](examples/receipt-workflow.md) illustrates overlapping operations on a shared time axis.
 
 ## Select Useful Modules
 
@@ -77,7 +79,7 @@ The report is a **dated research snapshot**. Record its actual incorporated info
 
 A useful report exposes the question, current view, important mechanisms/economics, strongest counterargument, material uncertainties and sources. Adapt chapters to the reader; omit empty lists and low-value tasks. Cite decisive statements near use, with a concise sources section and only helpful model/conflict tables.
 
-Place each visual beside the claim it explains and keep local assets portable with the report. A standalone interactive companion should be linked from the relevant static figure, with enough information retained in Markdown and print to understand the conclusion. Do not silently replace a durable report with a chat-only visualization or publish it to an external site.
+Place each visual beside the claim it explains and keep local assets portable with the report. Link a standalone interactive companion from the passage or figure it extends. Keep enough information in Markdown and print to understand the conclusion. Do not silently replace a durable report with a chat-only visualization or publish it to an external site.
 
 ## Acceptance
 
@@ -90,7 +92,7 @@ The renderer keeps the date in the report filename. Use `--date` for an explicit
 
 Add model/module arguments only for commissioned artifacts. Legacy ledgers may be checked if explicitly supplied; they are not required or generated by default.
 
-Before delivery, review the substantive coverage against the original request and research questions, then reread the central argument as a reader and an editor. Can the reader explain why the technology works without repeating unexplained terms? Do the major conclusions follow from evidence and a visible causal argument, including the strongest alternative? Does the trend analysis establish a useful current leaning rather than leaving every outcome equally possible? Identify the strongest objection, trace its implication through the conclusion and model, and resolve it or state the material limit. For a substantial study, use an independent skeptical reader when available; otherwise perform an explicit opposing review. Return unresolved substantive issues to research and rewrite affected passages before polishing. Extra headings and caveats do not repair missing analysis.
+Before delivery, ask an independent reader, when available, to use the draft to answer the central question. Have them walk through the mechanism on a changed input, explain a buyer’s choice between real alternatives, and identify the observation that favors the main trend over its strongest rival, as applicable. Check their reasoning against the cited material. An answer that relies on unstated knowledge pinpoints the paragraph to rewrite. When the weakest link depends on a single interested party, look for evidence generated by a buyer, alternative provider, independent measurement or another relevant source. If it remains unavailable, narrow the specific conclusion. When reviewing your own work, apply the same test. Remove duplicative displays and check any connected calculations after revising the argument.
 
 Inspect actual rendering, figures, links and meaningful arithmetic. Exercise the important controls, including parameter limits and scenario switches, check that the visual and explanation change together, and inspect narrow-screen and static/print fallbacks. Check 3D views and animations for understandable camera positions, labels and motion controls when used. Structure checks cannot establish readability, causal depth or visual accuracy; do not report them as such.
 

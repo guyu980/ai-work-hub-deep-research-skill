@@ -32,9 +32,16 @@ For decisive sources, read enough of the original material to understand how its
 - **Financial and industry data:** inspect definitions, coverage, period, units and estimation method. Trace a consequential chart to its underlying dataset or original table when available. A market-report headline does not establish a reliable denominator.
 - **Interviews and company materials:** preserve the speaker's scope and context, separating firsthand observations from estimates, aspirations and sales claims. Attribute usable inputs instead of either treating them as confirmed facts or discarding them for lacking an audit.
 
-Seek genuinely different evidence for conclusions that span several domains. Technical feasibility, customer demand and retained pricing power require different observations. Several articles quoting one press release, several reports reusing one estimate, or several agents summarizing one paper are one evidence lineage. Identify that dependence before calling the conclusion corroborated.
+Expand the search where a consequential inference changes subject, actor or unit. Choose sources by the observation their authors could actually have made.
 
-Research should include serious alternatives and disconfirming evidence, not only sources naming the preferred technology. Historical failures, customer self-build, slower adoption or a cheaper substitute may explain the industry better than the latest positive announcement. Do not mechanically balance evidence when one interpretation is substantially better supported.
+| Inference to examine | Where another search can add evidence |
+| --- | --- |
+| A measured advance carries over to production | Start with the original method and workload. Search for independent evaluations, implementation notes or field measurements under the operating conditions that matter. |
+| An available product is attracting paid demand | Search on the buyer's task and the incumbent's name, including local procurement terms where relevant. Tender awards, buyer-authored accounts, renewals and budget disclosures reveal different stages of the purchase. |
+| A supplier can capture part of the customer's savings | Read the price schedule or contract scope alongside channel terms, a buyer's cost comparison or service and margin disclosures. Identify who pays, who saves and which costs remain with the supplier. |
+| An industry is growing or concentrating | Find comparable observations for earlier and later periods. Trace totals and shares to the underlying dataset, denominator and producer. Include substitutes outside a vendor-defined category when they compete for the same spend. |
+
+Trace important claims to the party that generated the underlying observation. A vendor case study repeated by a distributor and the press still describes one reported installation. A buyer's independent account of extending that installation adds evidence about adoption, while a competitor's price sheet can clarify the alternative's economics. Search for the missing observation and the strongest rival explanation. If accessible evidence still establishes only the first step, identify the downstream claim that remains uncertain and adjust the conclusion accordingly.
 
 ## Proportionate Source Notes
 
@@ -61,7 +68,7 @@ Never average forecasts with incompatible definitions. Never derive false precis
 
 ## Citation Rules
 
-- Cite current public facts with live links when public research was used.
+- Cite the original document or dataset beside the figure, comparison or factual premise it supports. When a paragraph moves from a reported result to an industry inference, show the observation, then explain the reasoning in the author's own voice. Include the decisive sources readers actually need in the report.
 - Include publication dates for time-sensitive claims and distinguish the date of the underlying event or measurement.
 - Label paywalled, excerpt-only, translated, or secondary access.
 - Preserve paper version and decisive benchmark conditions; provide page, table or section pointers where they make the result meaningfully easier to inspect.

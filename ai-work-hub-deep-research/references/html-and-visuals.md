@@ -1,10 +1,10 @@
 # HTML And Visual Explanation
 
-## Design The Explanation Before Finishing The Prose
+## Decide What The Reader Needs To See
 
-Formal technology and industry reports should actively use well-designed visuals to explain their difficult ideas. While outlining, identify what the reader needs to **see**: where time is spent, what changes shape or state, which constraint moves, who pays whom, or which condition leads to a different future. Build those figures alongside the reasoning and refer to the same concrete example in the prose. A long text-only report usually leaves useful explanatory work undone.
+Start with the reader’s difficulty. For a candidate figure, finish the sentence “The reader can use this view to see or compare …” with a specific relationship. A scaled timing diagram can show which operations overlap and exactly where a faster step ceases to shorten the job. A row of boxes labeled with the steps usually adds little to a well-written sentence. Put the evidence closest to the claim in the simplest form that lets the reader check it.
 
-Use the full visual toolkit when it helps: precise diagrams, illustrated scenes, charts, staged animation, parameter exploration and, where spatial understanding requires it, 3D. Choose by explanatory benefit, not novelty. There is no figure quota or required set of chart types. A handful of strong figures may carry a short study; a complex mechanism may deserve a sequence. A diagram is not successful merely because it converts paragraphs into text boxes and arrows.
+Use prose for a causal explanation a reader can follow directly. Use a small table for exact values or terms the reader will look up. Choose a chart for relationships that depend on scale or many observations, and a schematic for spatial or process relationships. Use interaction when varying a credible input reveals a meaningful boundary. If the prose, chart, table and calculator all answer the same question with the same examples, keep the clearest reading path. A printable summary can sit beside an optional tool that answers a genuinely different “what if.” A text-led study can be complete with no figures.
 
 | What the reader needs to understand | Useful visual approach | What must be visible |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Use the full visual toolkit when it helps: precise diagrams, illustrated scenes,
 | Who captures value | Product/data/payment flows, control-point map, or changing purchase bundle | What moves along each connection, who can substitute whom, and where bargaining power could change |
 | How assumptions change the answer | Sensitivity plot, parameter slider, scenario switch, or step-by-step animation | The actual relationship being varied, resulting change and boundary where the conclusion flips |
 
-Give a figure a claim-bearing title, concise labels, source/assumption note and useful alt text. Introduce the question before it and state the implication after it; the surrounding paragraph should interpret the figure rather than recite every label. Explain necessary terms in the example before using abbreviations in a legend. Keep one primary reading path and use detail panels when an overview would become crowded.
+Give a figure a claim-bearing title, concise labels, source/assumption note and useful alt text. Put the figure next to the passage that uses it and explain the implication once. Explain necessary terms in the example before using abbreviations in a legend. Keep one primary reading path and use detail panels when an overview would become crowded.
 
 The completely fictional [receipt workflow example](../examples/receipt-workflow.md) shows a mechanism and a conditional trend through the same task, with editable SVGs and a small local interactive explanation. It demonstrates timing, dependencies and diminishing system gains; its figures are **not industry data or a reusable forecast**.
 
