@@ -11,7 +11,7 @@
 
 ## Frame The Question
 
-Before collecting third-party conclusions, identify the decision this research should inform and the tension that makes it non-obvious. Define the unit of analysis, relevant customer task, geography and useful horizon. Clarify consequential boundaries such as component versus complete system, new demand versus replacement, external sales versus customer self-build, and revenue versus profit pool.
+Before collecting third-party conclusions, identify the industry question the reader wants answered and the tension that makes it non-obvious. If the reader faces a particular decision, frame it explicitly. Define the unit of analysis, relevant customer task, geography and useful horizon. Clarify consequential boundaries such as component versus complete system, new demand versus replacement, external sales versus customer self-build, and revenue versus profit pool.
 
 Read relevant prior studies and private core notes under `知识来源/`. State the starting view and plausible competing explanations; revise them as evidence arrives. The starting frame is a working hypothesis, not a thesis to defend. Preserve substantive changes in assumptions when revising an existing study.
 
@@ -80,21 +80,15 @@ Organize synthesis around the important disagreements, rather than one paragraph
 - **Competing explanation:** a plausible account of the same observations that would imply a different outcome. Explain what each account predicts, rather than attaching a generic risk paragraph to the preferred view.
 - **Current judgment:** which explanation is better supported now, why, how far it applies and where confidence is limited. A useful conclusion can be conditional, but it should still help the reader choose what to believe or do.
 
-These are reasoning moves, not mandatory subsection labels. Put evidence next to the claim it supports and make the important inference explicit. Use concrete examples, modest calculations and diagrams to expose hidden assumptions. Separate data-based charts from conceptual illustrations; visual form must not give a speculative relationship the appearance of measurement.
+Present this reasoning in the sequence the reader needs. Put evidence next to the claim it supports, spell out the inference and use a concrete example or calculation where the answer turns on an assumption.
 
 ## Develop Industry Views And Scenarios
 
-A trend is an explanation of changing behavior and economics, not a label such as "platformization," "AI adoption" or "cost reduction." Show how several observations fit together and where they conflict. Follow the important effects far enough to identify who benefits, who loses and why the market may distribute value differently from today.
+Give a trend a historical baseline and a population. Show what changed for that population, over which period and on what evidence. When comparable observations across time are scarce, describe the dated change that is established and identify the next step as a projection. A new product release can date a capability. Whether buyers are replacing the incumbent depends on evidence from budgets, deployments, renewals or similar buyer behavior.
 
-Useful distinctions include:
+Follow the change through the industry. Explain which constraint relaxed, which actor can now do something differently, who pays for that change and who has the bargaining power to retain the benefit. Check a competing explanation against the same observations. A specialist's rising revenue could come from category expansion, share gains or a shift to higher-priced services. Units, customer mix and realized prices would distinguish these explanations. Use the measures available, then state what the evidence favors and where its reach ends.
 
-- A technical capability becomes possible, becomes economical, becomes easy to adopt and becomes routinely purchased at different times.
-- Growth in deployed units can coexist with falling revenue per unit or shrinking supplier margins.
-- A supplier winning share does not prove that the total market is growing; an industry growing does not prove that independent suppliers retain the profit.
-- A lower entry barrier may create more customers and more competitors simultaneously. Their relative speed, customer segments and distribution access determine which effect dominates.
-- A temporary integration bottleneck can support revenue without creating a durable business; explain whether repeated delivery accumulates reusable assets or remains labor-intensive.
-
-Choose the distinctions that decide the report's thesis. Do not insert them mechanically into every sector.
+Check whether the evidence comes from the segment to which the forecast applies. A new component winning a large share of new equipment orders can take years to reach a comparable share of the installed fleet. The forecast then depends on replacement cycles, retrofit economics and the share of purchases going to new capacity. State which segment moves first, which actors benefit there and how much the larger conclusion depends on the others following.
 
 ### Timing And Scenarios
 
@@ -120,7 +114,7 @@ Keep a brief disposition of material review findings in the existing working map
 
 Review the consequential claims as a skeptical reader:
 
-- Can the reader explain the core mechanism and its trade-off without consulting a glossary? Do examples and figures clarify the step on which the conclusion depends?
+- Can the reader apply the core mechanism to a second case and predict when the gain shrinks or reverses? Does the report show how the buyer or supplier would experience that change?
 - Does each major industry view explain why the observations lead to the conclusion, rather than merely restating them?
 - Does the preferred interpretation survive the strongest alternative, including substitutes or a customer choosing not to buy?
 - Are market boundaries, periods and price bases comparable where the argument relies on a comparison?
@@ -129,7 +123,7 @@ Review the consequential claims as a skeptical reader:
 - Does timing follow from dependencies rather than an attractive timeline? Which variable or event could materially change it?
 - Has the analysis taken a supported position, or hidden the lack of synthesis behind jargon, balanced lists and a long set of questions for someone else?
 
-Completion depends on substantive coverage of the central questions, explanatory depth, precision of decisive evidence and calculations, testing against counterevidence, and clear implications for action. Confirm that material contradictions have been resolved or their effect on the conclusion is explicitly bounded. A report that fails these tests needs further research or revision even if it is long, well cited and visually polished. Source counts, word counts and claimed analyst-hours are not substitutes for these tests.
+Completion depends on substantive coverage of the central questions, explanatory depth, precision of decisive evidence and calculations, testing against counterevidence, and a clear answer to the original question. Confirm that material contradictions have been resolved or their effect on the conclusion is explicitly bounded. A report that fails these tests needs further research or revision even if it is long, well cited and visually polished. Source counts, word counts and claimed analyst-hours are not substitutes for these tests.
 
 The aim is a defensible explanation, not forced contrarianism. Agreement with a common view is useful when the report explains why it is right, where it stops applying and what it implies. Disclose important unanswered questions and what could still be concluded despite them, without expanding the study into unrelated topics.
 
@@ -143,6 +137,6 @@ Separate the conclusions that answer different decisions:
 - **Timing:** what is commercially available now, what adoption depends on, and what remains option value?
 - **Deal view, when in scope:** company quality, evidence, valuation, position and rights. A favorable sector view does not settle the deal.
 
-For a thematic report, identify investable directions and unattractive or crowded areas with reasons, then the few milestones that could change that view. Do not end with only an inventory of opportunities and risks. For project-linked work, map findings into the existing project judgment without creating a parallel judgment file.
+When the research mandate includes investment implications, identify investable directions and unattractive or crowded areas with reasons, then the few milestones that could change that view. Do not end with only an inventory of opportunities and risks. For project-linked work, map findings into the existing project judgment without creating a parallel judgment file.
 
 When an expert interview or thematic material is an input, preserve it once under `知识来源/`. Cite or link its core note and add analysis; do not recreate another transcript or source summary unless a short decision-relevant excerpt is necessary.

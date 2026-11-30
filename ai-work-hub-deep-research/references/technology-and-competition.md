@@ -19,9 +19,7 @@ For a consequential mechanism, develop a connected explanation:
 - **Explain the trade-off and boundary.** Where does the gain come from, which resource pays for it, and when does it disappear? Separate what the mechanism can in principle do from demonstrated performance and commercial readiness.
 - **Return to the task.** Translate the mechanism into a result the customer values: less waiting, fewer failures, more throughput, lower operating cost or a previously unavailable capability.
 
-Depth follows the research question. Fully develop the mechanisms behind the central judgment; summarize peripheral technologies. Do not compress a requested deep explanation into a paragraph of definitions.
-
-For the core routes in a deep study, go beyond a helpful analogy to the variables that govern performance and cost. Explain the relevant scaling relationship, resource limit or failure mechanism, using a calculation or derivation where it clarifies the choice. Reconstruct why earlier routes reached their limits and what the new approach changes in those limits. Compare decisive literature and product evidence on equivalent conditions, including negative results or implementation constraints. Plain language is the way to expose this depth, not a reason to omit it.
+Give the most space to the mechanism on which the judgment turns. Put the old and new routes through the same case, then vary the condition that makes their outcomes diverge. Where measured results exist, give the baseline, what the authors held fixed and the result under those conditions. Explain which part should carry over to a customer's setting and which part remains an inference.
 
 Choose an explanation path that fits the technology rather than imposing a sensing chain on every domain:
 
@@ -33,13 +31,9 @@ Choose an explanation path that fits the technology rather than imposing a sensi
 
 A hybrid system may need more than one path. Use the relevant one at each level, and explain the connection between levels.
 
-For example, before introducing a processor's out-of-order execution:
+For example, take one file transfer, with all steps performed in sequence. An encoder replaces repeated byte sequences with shorter references that the receiver expands to recover the original file. Suppose encoding halves this file's size and cuts transmission from eight seconds to four. If encoding and decoding take two seconds together, delivery takes six seconds and the user saves two. On a faster link where the original transfer takes one second, the same process takes two and a half seconds. The illustrative numbers show when time saved on the wire exceeds time spent processing. Streaming systems that overlap these steps require a different calculation.
 
-> A processor sometimes waits for data from memory. Some later calculations do not need that data, so they can run during the wait. The processor tracks which calculations depend on which results, does the available work early, and confirms the results in the order the program requires. This hides some waiting; it also needs more tracking hardware and power. If the later work depends on the missing data too, the benefit shrinks.
-
-An analogy can help the reader enter the explanation, but return to the actual mechanism and say where the analogy breaks. Use equations when they clarify a dependency; define the quantities, give an intuitive example and state the conditions under which the relationship holds.
-
-Draw the parts of the mechanism that are hard to understand from prose: a before/after process, a cross-section, a sequence of state changes, movement of data or the location of a bottleneck. Label arrows with what moves or changes. Explain what the figure establishes and its limits; see [html-and-visuals.md](html-and-visuals.md) for implementation and inspection.
+Choose a figure when the reader needs to see a spatial relationship, an overlap in time or a change that words or simple arithmetic leave unclear. See [html-and-visuals.md](html-and-visuals.md) for selection and inspection.
 
 ## Compare Routes Through Customer Tasks
 
@@ -68,16 +62,10 @@ Choose a horizon useful to the question. A dependency diagram or milestone seque
 
 ## Competition And Company Advantage
 
-Build the competitive landscape around the customer's alternatives and the sources of advantage. Include incumbents, specialists, startups, customer self-build, open source and architectural substitutes where they affect the answer; a logo wall or mandatory census of every category is insufficient.
+Establish the industry structure before drawing a conclusion from an individual contest. Identify the meaningful demand segments and the suppliers, channels or complements that control access to each. Use available observations of sales, capacity, installed base, prices or buyer budgets to show their relative weight. Where the denominator is unknown, explain what the visible portion covers. A supplier can dominate a narrow segment while having little influence on the wider market.
 
-For important players, establish the technical route, target task, product and commercial maturity, then explain the consequential differences in distribution, integration, data, manufacturing, economics or switching costs. Include ownership, financing and valuation evidence when relevant to the decision. Attribute company claims and distinguish observed deployments from plans without requiring an audit of every disclosed number.
+Start where the customer can make a choice. Identify the user, budget owner, current solution, reason to switch and channel through which the alternative can be bought. Name the relevant offerings and give the dated evidence that places them in that decision. A tender, a buyer's deployment account or a migration can ground an actual choice. If the shortlist is reconstructed from product and pricing documentation, identify it as the analyst's comparison. Include continuing with the current setup, an incumbent's bundle or a customer-built solution when one could win the budget.
 
-Do not assume startups win emerging markets or incumbents win stable ones. Examine whether the changed bottleneck strengthens an existing advantage, makes it obsolete or creates a new one. In particular:
+Follow the purchase through delivery and renewal. Compare the differences in outcome, price basis, integration, switching effort and ongoing support that could change the buyer's preference. Draw a segment boundary where the choice reverses, such as an existing platform customer with its own operators versus a first-time buyer seeking a managed service. Ground judgments about each supplier in observations about that supplier. A feature comparison can establish product fit while leaving relative sales, retention or market share open.
 
-- Does customization create reusable capability and improve later deliveries, or does each new customer restart engineering work?
-- Does standardization broaden the addressable market faster than it reduces differentiation and price?
-- Does open source expand paid demand, reduce the scarcity of the product, or do both for different customer groups?
-- Can an incumbent bundle the capability, or a customer internalize it, at an acceptable level of performance?
-- Is the company gaining market share, benefiting from category growth, or temporarily receiving spending that will move to another layer?
-
-Explain the likely basis of enduring profit and the strongest reason that judgment could fail. When supported, describe a consolidation path such as integration, acquisition, platform control or durable specialization. Industry adoption alone does not establish a viable independent company or an attractive investment at the proposed price.
+Locate the profit in the transaction. Who controls the customer relationship, who sets terms, and who bears the cost of installation, failures and repeat service? Use available evidence on capacity, distribution, concentration, contract structure or delivery costs to explain which advantages can persist. For example, expensive customization may protect an installed supplier at renewal while making each new sale costly to deliver. Evidence that the same integration is reused across customers would change that assessment. Conclude which suppliers or layers are favored in the material segments, how a rival could respond and which observation would change the ordering. When the choice concerns an investment or acquisition, connect that position to relevant ownership, financing and valuation evidence.

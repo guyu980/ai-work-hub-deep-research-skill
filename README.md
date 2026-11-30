@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-**Formal industry and technology research.** For explicitly requested deep research or systematic reports, explain technical mechanisms plainly, develop evidence-backed views on trends and value capture, and deliver illustrated Markdown and browsable HTML.
+**Formal industry and technology research.** For explicitly requested deep research or systematic reports, explain technical mechanisms plainly, develop evidence-backed views on trends and value capture, and deliver Markdown and browsable HTML.
 
 ## Install And Update
 
@@ -36,9 +36,9 @@ Reuse current project reasoning, prior research and expert sources. Mechanisms, 
 
 A deep-research request sets a professional research standard. Build a question hierarchy, investigate consequential original evidence, reconcile competing explanations and definitions, and develop independent quantitative reasoning where it matters. Use specialist workstreams and a skeptical reviewer when available, with one owner synthesizing the work. Revisit weak inferences before delivery; do not trade away necessary analysis for speed or token savings. Completion depends on substantive coverage and defensible conclusions, not pages, citations or claimed analyst-hours.
 
-Explain difficult ideas through concrete examples and necessary technical vocabulary. Develop the central argument by comparing plausible explanations and tracing how changing constraints affect customers, competition and profits. A scenario table alone does not establish which outcome is currently better supported.
+Use the same depth for recurring and individually commissioned studies. Walk a concrete case through the incumbent and the new approach. Compare offers that compete for the same purchase, including what changes with deployment, switching and repeat business. Trace industry trends from an observed baseline through customer choices to pricing or profit. Seek evidence from the parties and measurements that can test each link.
 
-Plan visuals alongside the argument: mechanism drawings, cutaways, step sequences, before/after comparisons, bottleneck maps, value flows and conditional scenarios. Use parameter controls, animation or 3D when they make causality, time or spatial relationships easier to understand; retain useful static views for print and sharing. Choose the form for the subject without a fixed figure quota. See the [fictional illustrated example](ai-work-hub-deep-research/examples/receipt-workflow.md).
+Keep visuals that reveal a relationship the reader needs to see, such as parallel work on a shared time axis. Use prose or a table where the reader can follow the finding more easily. The [fictional timing example](ai-work-hub-deep-research/examples/receipt-workflow.md) shows a case where a diagram helps.
 
 Project reports go under `输出文档/03_研究与分析/`; standalone studies under `行业研究/<theme>/`. Initialization creates only the minimal report/state. Generate the figures and models that the study needs; responsive HTML uses the existing restrained cardinal-red design. Local interactive companions remain linked to the durable report.
 
