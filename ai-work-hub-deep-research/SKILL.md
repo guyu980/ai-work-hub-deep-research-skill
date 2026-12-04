@@ -17,6 +17,8 @@ Answer a defined research or decision question independently. Infer the useful s
 
 Read useful existing studies before creating a new report. Compare the decision question, substantive as-of date and changed assumptions, not just filenames. An older study may answer a different question; do not discard it merely because a newer report mentions the same sector.
 
+When revisiting a prior expectation, recover what the dated study expected, for whom and by when. Compare it with the observed outcome for that group and period. If only an intermediate step has occurred, update that part of the explanation and leave the eventual outcome open. Where the evidence changes a premise, use the revised assumption in the current comparison or model and explain which conditions it applies to.
+
 ## Depth And Quality Standard
 
 Prioritize the quality of the answer over speed, brevity or token savings. Treat a formal study as work that should withstand examination by knowledgeable analysts: explain the important mechanisms from first principles where useful, investigate the history and competing routes, reconcile consequential evidence, build independent economic reasoning, and make a supported synthesis. A polished overview, source inventory, abstract trend table or lightly qualified opinion is not a completed deep study. Do not silently reduce a broad request to the easiest few questions.
