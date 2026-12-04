@@ -17,7 +17,7 @@ Answer a defined research or decision question independently. Infer the useful s
 
 Read useful existing studies before creating a new report. Compare the decision question, substantive as-of date and changed assumptions, not just filenames. An older study may answer a different question; do not discard it merely because a newer report mentions the same sector.
 
-When revisiting a prior expectation, recover what the dated study expected, for whom and by when. Compare it with the observed outcome for that group and period. If only an intermediate step has occurred, update that part of the explanation and leave the eventual outcome open. Where the evidence changes a premise, use the revised assumption in the current comparison or model and explain which conditions it applies to.
+When revisiting a prior expectation, recover what the dated study expected, including the segment, timing or prerequisites it specified. Compare subsequent observations on the same basis. If only an intermediate step has occurred, update that part of the explanation and leave the eventual outcome open. Where the evidence changes a premise, use the revised assumption in the current comparison or model and explain which conditions it applies to.
 
 ## Depth And Quality Standard
 
