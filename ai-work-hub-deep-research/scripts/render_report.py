@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 from urllib.parse import quote
+from offer_comparison import MARKER, render_comparison
 
 
 REMOTE_PREFIXES = ("http://", "https://", "mailto:", "#", "data:")
@@ -65,7 +66,7 @@ def render_inline(text: str, source_dir: Path, output_dir: Path) -> str:
 
 
 def table_cells(line: str) -> list[str]:
-    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+    return [cell.strip().replace(r"\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip().removeprefix("|").removesuffix("|"))]
 
 
 def is_table_separator(line: str) -> bool:
@@ -77,7 +78,7 @@ def is_table_separator(line: str) -> bool:
 
 def is_block_start(lines: list[str], index: int) -> bool:
     line = lines[index]
-    if not line.strip():
+    if not line.strip() or line.startswith("<!-- compare-cost"):
         return True
     if re.match(r"^#{1,6}\s+", line) or line.startswith(">"):
         return True
@@ -146,6 +147,14 @@ def markdown_to_html(markdown: str, source_dir: Path, output_dir: Path) -> str:
             out.append(f"<pre><code{class_attr}>{escape(chr(10).join(code))}</code></pre>")
             continue
 
+        if line.startswith("<!-- compare-cost"):
+            marker = MARKER.fullmatch(line)
+            if not marker:
+                raise ValueError(f"Malformed compare-cost directive on line {index + 1}")
+            out.append(render_comparison(marker[1]))
+            index += 1
+            continue
+
         heading = re.match(r"^(#{1,6})\s+(.+)$", line)
         if heading:
             level = len(heading.group(1))
@@ -179,28 +188,31 @@ def markdown_to_html(markdown: str, source_dir: Path, output_dir: Path) -> str:
 
         if index + 1 < len(lines) and "|" in line and is_table_separator(lines[index + 1]):
             headers = table_cells(line)
+            alignment = table_cells(lines[index + 1])
+            if len(alignment) != len(headers):
+                raise ValueError(f"Table separator width differs at line {index + 2}")
             index += 2
             rows: list[list[str]] = []
             while index < len(lines) and lines[index].strip() and "|" in lines[index]:
-                rows.append(table_cells(lines[index]))
+                row = table_cells(lines[index])
+                if len(row) != len(headers):
+                    raise ValueError(f"Table row width differs at line {index + 1}. Escape literal pipes.")
+                rows.append(row)
                 index += 1
-            table = ["<table>", "<thead><tr>"]
-            table.extend(
-                f"<th>{render_inline(cell, source_dir, output_dir)}</th>" for cell in headers
-            )
-            table.extend(["</tr></thead>", "<tbody>"])
-            for row in rows:
-                padded = row + [""] * max(0, len(headers) - len(row))
-                table.append(
-                    "<tr>"
-                    + "".join(
-                        f"<td>{render_inline(cell, source_dir, output_dir)}</td>"
-                        for cell in padded[: len(headers)]
-                    )
-                    + "</tr>"
-                )
-            table.extend(["</tbody>", "</table>"])
-            out.append("\n".join(table))
+            def cells(row, tag):
+                values = []
+                for i, cell in enumerate(row):
+                    align = alignment[i]
+                    kind = "center" if align.startswith(":") and align.endswith(":") else (
+                        "right" if align.endswith(":") else "left")
+                    attrs = ' scope="col"' if tag == "th" else ""
+                    if kind != "left":
+                        attrs += f' style="text-align:{kind}"'
+                    values.append(f"<{tag}{attrs}>{render_inline(cell, source_dir, output_dir)}</{tag}>")
+                return "<tr>" + "".join(values) + "</tr>"
+            body = "".join(cells(row,"td") for row in rows)
+            out.append('<div class="table-wrap" role="region" aria-label="数据表" tabindex="0">'
+                       '<table><thead>' + cells(headers, "th") + '</thead><tbody>' + body + '</tbody></table></div>')
             continue
 
         paragraph = [line.strip()]
@@ -293,7 +305,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--title")
-    parser.add_argument("--subtitle", default="Source-backed industry research and investment analysis")
+    parser.add_argument("--subtitle", default="")
     parser.add_argument("--date", help="Cover date; defaults to the ISO date in a dated report filename.")
     parser.add_argument("--template", type=Path)
     return parser.parse_args()
@@ -303,6 +315,8 @@ def main() -> None:
     args = parse_args()
     source = args.input.resolve()
     output = args.output.resolve()
+    if source == output:
+        raise SystemExit("Choose a separate HTML output path")
     template = (
         args.template.resolve()
         if args.template
@@ -314,7 +328,7 @@ def main() -> None:
     cover_date = args.date if args.date is not None else (filename_date[1] if filename_date else "")
     html = template.read_text(encoding="utf-8")
     article_markdown = remove_first_h1(markdown)
-    cover_details = "<br>" + escape(cover_date)
+    cover_details = ("<br>" if args.subtitle else "") + escape(cover_date)
     sidebar_meta = f'<div class="sidebar-meta">{escape(cover_date)}<br>{escape(args.subtitle)}</div>'
     if "{{COVER_METADATA}}" in html and re.match(r"^#\s+", markdown.lstrip("\n")):
         metadata, article_markdown = split_cover_metadata(article_markdown)

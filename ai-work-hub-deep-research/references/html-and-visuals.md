@@ -66,3 +66,17 @@ The sidebar uses the report headings as its navigation labels. Use H2 for the ma
 Render from Markdown using `render_report.py`. Inspect the actual result at desktop and narrow widths, in light and dark themes, and in print preview. Check whether figure labels remain readable, relationships survive resizing, local assets load, and important content is not clipped. Dense figures may need simpler panels or a portrait version; click-to-expand is a supplement, not a substitute for a comprehensible inline figure. Verify heading hierarchy, list numbering, table overflow, focus states and unresolved template tokens.
 
 For interactive/3D companions, exercise the controls at meaningful extremes and a decision-changing boundary, check that output matches the stated formula, and inspect the default view as well as static fallback. Check keyboard controls and reduced-motion behavior where relevant. Report structural validation and actual visual inspection separately; file existence does not prove successful rendering.
+
+## 可重算的两份报价
+
+默认阅读版的“速读与出处”可按段首、图表和来源筛选。原始标题定位章节，正文第一句承担判断。出处可从索引直接跳回引用段。使用普通 Markdown 标题、就近链接和标准表格。用竖线写表格时转义单元格内的竖线；数字列在分隔行使用右对齐。渲染器会拒绝多列或少列，避免无声丢数。
+
+若两份报价都可写成“固定费 + 超出包含用量的部分 × 单价”，可以在一个已经写清静态结论、币种、期间、来源和边界的段落后，单独放一行。以下为虚构示例。
+
+```md
+同一结算月，甲从第一件起每件收两元，乙按月收一百元。月订单四十件时甲省二十元，超过五十件后选乙更省。
+
+<!-- compare-cost {"title":"订单增加到多少时切换方案","unit":"件","currency":"元","range":[0,100,1,40],"offers":[["按件",0,0,2],["包月",100,0,0]],"source":"虚构示例，服务范围相同，按月计费。"} -->
+```
+
+range 依次为起点、终点、步长和初始用量。每项报价依次为名称、固定费、包含用量、超额单价。digits 可指定 0 至 8 位小数。曲线与滑块共用表内输入，虚线标交界，键盘可调节。确认起止、交界两侧和重置，检查关脚本和打印版。复杂折扣、容量上限、履约风险、融资和现金流用单独模型处理。一个图只表示声明的成本，重要非价格因素紧随算例解释。

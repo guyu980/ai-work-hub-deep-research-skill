@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -28,7 +29,7 @@ COVERAGE = {
     "competition": ("竞争格局", "竞争地图", "competitive landscape"),
     "market sizing": ("市场规模", "market sizing", "market size"),
     "investment judgment": ("投资判断", "投资机会", "当前判断", "研究结论", "核心判断", "investment judgment", "investment view"),
-    "sources": ("主要来源", "证据说明", "sources", "evidence notes"),
+    "sources": ("主要来源", "资料来源", "证据说明", "sources", "evidence notes"),
 }
 OPTIONAL_MODULES = {
     "technical": "technical foundations", "routes": "technology routes",
@@ -204,6 +205,8 @@ class ArticleContent(HTMLParser):
         self.parts: list[str] = []
         self.text_blocks: list[str] = []
         self.targets: list[tuple[str, str]] = []
+        self.comparisons: list[tuple[str, ...]] = []
+        self.in_comparison = False
         self.source_digest = ""
 
     @staticmethod
@@ -234,6 +237,11 @@ class ArticleContent(HTMLParser):
             self.in_cover_metadata = True
         if tag in {"nav", "script", "style", "template"}:
             self.skip_until = tag
+        elif tag == "figure" and "data-cost" in values:
+            self.in_comparison = True
+            self.comparisons.append((values["data-cost"] or "",))
+        elif tag == "input" and values.get("type") == "range" and self.in_comparison:
+            self.comparisons.append(tuple(values.get(k) or "" for k in ("min", "max", "step", "value")))
         elif tag in self.blocks:
             self.finish_block()
         elif tag == "br":
@@ -244,6 +252,8 @@ class ArticleContent(HTMLParser):
             self.targets.append(("image", self.target(values["src"])))
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "figure":
+            self.in_comparison = False
         if self.skip_until:
             if tag == self.skip_until:
                 self.skip_until = ""
@@ -271,6 +281,8 @@ def compare_article(path: Path, report: Path, markdown: str, html: str, differen
     source.feed("<article>" + markdown_to_html(remove_first_h1(markdown), report.parent, path.parent) + "</article>")
     reader = ArticleContent("article" if re.search(r"<article[\s>]", html, re.I) else "body")
     reader.feed(html)
+    if source.comparisons != reader.comparisons:
+        differences.append("HTML comparison inputs differ from the report")
     if reader.source_digest and reader.source_digest != sha256(markdown.encode("utf-8")).hexdigest():
         differences.append("HTML was rendered from a different Markdown revision")
 
@@ -312,9 +324,30 @@ def validate_html(path: Path, report: Path, markdown: str, errors: list[str], di
             errors.append(f"HTML local asset is missing: {value}")
 
 
+def validate_edition(state: Path, report: Path, html: Path | None, errors: list[str]) -> None:
+    """Check the selected edition without advancing its status or information cutoff."""
+    try:
+        data = json.loads(state.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        errors.append(f"Cannot read research state: {exc}")
+        return
+    if not isinstance(data, dict) or data.get("status") not in {"complete", "completed"}:
+        errors.append("Research state is not complete")
+        return
+    for field, actual in (("report", report), ("html", html)):
+        reference = data.get(field)
+        if field == "html" and not reference and actual is None:
+            continue
+        if (not actual or not isinstance(reference, str) or not reference
+                or not any((folder / reference).resolve() == actual.resolve()
+                           for folder in list(state.resolve().parents)[:3])):
+            errors.append(f"Research state {field} differs from the supplied edition")
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate a completed deep-research report and its supporting artifacts.")
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--state", type=Path, help="Cross-check a completed edition against its research state.")
     parser.add_argument("--evidence-ledger", type=Path)
     parser.add_argument("--market-model", type=Path)
     parser.add_argument("--market-format", choices=("generic", "shipment-bom"), default="generic")
@@ -330,6 +363,15 @@ def main() -> None:
     errors: list[str] = []
     warnings: list[str] = []
     markdown = args.report.read_text(encoding="utf-8")
+    if (re.search(r"(?m)^> 状态[：:]\s*研究框架，尚未形成结论", markdown[:1500])
+            or "起草时按选题把这一部分展开为所需的章与节" in markdown
+            or "概括行业已经发生的变化、当前判断及决定性依据。" in markdown
+            or "正式稿按题目重写标题。" in markdown
+            or "用最强反例检验这条推导。" in markdown
+            or "在决定性事实旁标注原始出处，必要时集中说明模型口径。" in markdown):
+        errors.append("Unfinished research outline: replace the initializer text before delivery")
+    if args.state:
+        validate_edition(args.state, args.report, args.html, errors)
     headings = markdown_headings(markdown)
     validate_heading_numbers(headings, errors)
     searchable = normalized(markdown)

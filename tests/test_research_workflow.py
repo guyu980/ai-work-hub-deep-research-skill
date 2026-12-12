@@ -48,6 +48,28 @@ class ResearchWorkflowTests(unittest.TestCase):
         self.assertEqual(len(list(outputs.glob("*.csv"))), 1)
         self.assertEqual(list((project / "输出文档").glob("*.md")), [])
 
+    def test_outline_and_cross_edition_state_fail_without_writing(self):
+        self.assertEqual(self.init().returncode, 0)
+        report = next(self.root.rglob("*.md"))
+        state = next(self.root.rglob("*.json"))
+        html = report.with_suffix(".html")
+        args = ("validate_research.py", "--report", report)
+        self.assertIn("Unfinished research outline", self.run_script(*args).stdout)
+        report.write_text("# Sample\n\n## 当前判断\n样本主要为存量采购。\n\n## 资料来源\n采购访谈。\n")
+        self.assertEqual(self.run_script("render_report.py", "--input", report, "--output", html).returncode, 0)
+        check = (*args, "--html", html, "--state", state)
+        self.assertIn("not complete", self.run_script(*check).stdout)
+        data = json.loads(state.read_text())
+        data.update(status="completed", html="输出文档/earlier.html")
+        state.write_text(json.dumps(data))
+        self.assertIn("state html differs", self.run_script(*check).stdout)
+        data.update(html="输出文档/" + html.name)
+        state.write_text(json.dumps(data))
+        before = state.read_bytes()
+        final = self.run_script(*check)
+        self.assertEqual(final.returncode, 0, final.stdout + final.stderr)
+        self.assertEqual(before, state.read_bytes())
+
     def test_focused_report_needs_no_market_or_ledger(self):
         report = self.root / "report.md"
         report.write_text("# Sample\n\n## Investment judgment\nUseful narrow finding.\n\n## Sources\nOriginal document.\n")
@@ -193,6 +215,54 @@ class ResearchWorkflowTests(unittest.TestCase):
         row["total_revenue"] = "old output"
         self.assertNotEqual(forecast().returncode, 0)
         self.assertEqual(output.read_bytes(), accepted)
+
+    def test_cost_choices_keep_inputs_and_boundaries(self):
+        report = self.root / "choice.md"
+        output = report.with_suffix(".html")
+        data = dict(title="A < B", source="Example", range=[0, 10, 1, 4], currency="USD",
+                    unit="job", offers=[["Pay", 0, 0, 2], ["Tier", 4, 5, 5]])
+
+        def render():
+            report.write_text("# Study\n\n## Investment view\n\n<!-- compare-cost " +
+                              json.dumps(data) + " -->\n\n## Sources\nSample.\n")
+            return self.run_script("render_report.py", "--input", report, "--output", output)
+
+        self.assertEqual(render().returncode, 0)
+        page = output.read_text()
+        self.assertIn("2、7 job", page)
+        self.assertIn("A &lt; B", page)
+        args = ("validate_research.py", "--report", report, "--html", output)
+        self.assertEqual(self.run_script(*args).returncode, 0)
+        for mutation in (page.replace('max="10"', 'max="11"'),
+                         page.replace('data-cost="', 'data-cost="0')):
+            output.write_text(mutation)
+            self.assertIn("comparison inputs differ", self.run_script(*args).stdout)
+        data.update(offers=[["A", 0, 0, 0.001], ["B", 0.005, 0, 0]])
+        self.assertEqual(render().returncode, 0)
+        self.assertIn("<b>0.0040</b>", output.read_text())
+        data.update(offers=[["A", 0, 0, 0], ["B", 200000000, 0, 0]])
+        self.assertEqual(render().returncode, 0)
+        self.assertIn("2e+08", output.read_text())
+        for patch in (dict(range=[0, 10, 0, 1]), dict(range=[0, 10, 2, 5]),
+                      dict(offers=[["A", 0, 0, 0], ["B", 0, 0, 0]]), dict(digits=-1)):
+            before = data.copy()
+            data.update(patch)
+            self.assertNotEqual(render().returncode, 0)
+            data = before
+
+    def test_table_preserves_escaped_pipe_or_reports_width_error(self):
+        report = self.root / "table.md"
+        output = report.with_suffix(".html")
+        prefix = "# Study\n\n## Investment view\n\n| Area | Cost |\n|---|---:|\n"
+        suffix = "\n\n## Sources\nSample.\n"
+        args = ("render_report.py", "--input", report, "--output", output)
+        report.write_text(prefix + r"| A\|B | 20 |" + suffix)
+        self.assertEqual(self.run_script(*args).returncode, 0)
+        self.assertIn('<td>A|B</td><td style="text-align:right">20</td>', output.read_text())
+        saved = output.read_bytes()
+        report.write_text(prefix + "| A|B | 20 |" + suffix)
+        self.assertNotEqual(self.run_script(*args).returncode, 0)
+        self.assertEqual(output.read_bytes(), saved)
 
     def test_non_hardware_model_single_year_single_region(self):
         path = self.root / "usage.csv"
