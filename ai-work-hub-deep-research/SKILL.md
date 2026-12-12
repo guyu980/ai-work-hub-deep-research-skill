@@ -19,6 +19,12 @@ Read useful existing studies before creating a new report. Compare the decision 
 
 When revisiting a prior expectation, recover what the dated study expected, including the segment, timing or prerequisites it specified. Compare subsequent observations on the same basis. If only an intermediate step has occurred, update that part of the explanation and leave the eventual outcome open. Where the evidence changes a premise, use the revised assumption in the current comparison or model and explain which conditions it applies to.
 
+## Decide What Deserves Space
+
+Start with [the editorial workflow](references/editorial-workflow.md). Identify the most consequential disagreement and the observation that would distinguish the explanations. Work through one concrete buyer, transaction or technical input, then change a material condition. Explain who would choose differently and how far the result travels. Reconcile that bottom-up view with independent evidence on market structure. Allocate depth according to what could change the finding.
+
+Draft the opening after the central comparison is sound. Lead with the strongest finding, its supporting evidence and the implication. Arrange chapters around the reader’s next question. Put uncertainty beside the specific conclusion it affects. Remove generic cautions and repeated accounts of the research process. If the research feeds a committee decision, pass the decisive evidence, dated model and comparison boundary to the memo author. Rebuild the argument around the vote or the presentation audience.
+
 ## Depth And Quality Standard
 
 Prioritize the quality of the answer over speed, brevity or token savings. Treat a formal study as work that should withstand examination by knowledgeable analysts: explain the important mechanisms from first principles where useful, investigate the history and competing routes, reconcile consequential evidence, build independent economic reasoning, and make a supported synthesis. A polished overview, source inventory, abstract trend table or lightly qualified opinion is not a completed deep study. Do not silently reduce a broad request to the easiest few questions.
@@ -52,6 +58,8 @@ Anchor trends in a prior baseline and an observed change. Follow the change thro
 
 Select the presentation after identifying the reader’s question. Keep a figure when its spatial layout, scale or interaction makes a relationship easier to grasp or check than prose alone. If its removal costs no understanding, omit it. A worked paragraph or compact table can carry a whole finding, and a report can be complete without illustrations. Use [html-and-visuals.md](references/html-and-visuals.md) for selection, implementation, and inspection. The [fictional worked example](examples/receipt-workflow.md) illustrates overlapping operations on a shared time axis.
 
+The offline reader provides searchable section leads, exhibits and citations with links back to the passage. Where two offers have fixed and usage charges, see the compare-cost example in [HTML and visuals](references/html-and-visuals.md). It draws a live cost comparison with a printable fallback from explicit assumptions.
+
 ## Select Useful Modules
 
 | Decision question | Reference |
@@ -84,6 +92,8 @@ A useful report exposes the question, current view, important mechanisms/economi
 Place each visual beside the claim it explains and keep local assets portable with the report. Link a standalone interactive companion from the passage or figure it extends. Keep enough information in Markdown and print to understand the conclusion. Do not silently replace a durable report with a chat-only visualization or publish it to an external site.
 
 ## Acceptance
+
+Replace the initial outline and check the actual reader copy. For reports created with the initializer, finish the matching research state after substantive review. Set status to completed and point report and html to the reviewed edition relative to the theme or project root. Keep the actual research cutoff. Pass --state with that file to the final validation command below. This checks the paths and status before downstream retrieval. Leave an interrupted study in progress and resume it in place.
 
 ```bash
 python3 <skill_dir>/scripts/render_report.py --input "<report.md>" --output "<report.html>" --title "<title>" --subtitle "<decision context>"
