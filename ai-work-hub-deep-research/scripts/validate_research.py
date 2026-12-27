@@ -29,7 +29,7 @@ COVERAGE = {
     "competition": ("竞争格局", "竞争地图", "competitive landscape"),
     "market sizing": ("市场规模", "market sizing", "market size"),
     "investment judgment": ("投资判断", "投资机会", "当前判断", "研究结论", "核心判断", "investment judgment", "investment view"),
-    "sources": ("主要来源", "资料来源", "证据说明", "sources", "evidence notes"),
+    "sources": ("主要来源", "资料来源", "资料与证据", "证据说明", "sources", "evidence notes"),
 }
 OPTIONAL_MODULES = {
     "technical": "technical foundations", "routes": "technology routes",
@@ -107,24 +107,29 @@ def markdown_ordered_list_counts(markdown: str) -> list[int]:
 
 
 def validate_heading_numbers(headings: list[tuple[int, str, int]], errors: list[str]) -> None:
+    """Check declared numbering without imposing numbers on named examples."""
     chapter: str | None = None
     section: str | None = None
     for level, title, line_number in headings:
-        if level == 3:
-            match = re.match(r"^(\d+)\.\s+", title)
-            if match:
-                chapter = match.group(1)
-                section = None
-        elif level == 4 and chapter:
-            match = re.match(r"^(\d+)\.(\d+)\s+", title)
-            if not match or match.group(1) != chapter:
+        if level <= 3:
+            match = re.match(r"^(\d+)\.\s+", title) if level == 3 else None
+            chapter = match.group(1) if match else None
+            section = None
+        elif level == 4:
+            match = re.match(r"^(\d+)\.(\d+)\.?\s+", title)
+            section = None
+            if chapter and match and match.group(1) != chapter:
                 errors.append(f"line {line_number}: section number does not match chapter {chapter}: {title}")
-            else:
+            elif match:
                 section = f"{match.group(1)}.{match.group(2)}"
+            elif chapter and re.match(r"^\d+\.(?:\d+\.)?\d*\.?\s+", title):
+                errors.append(f"line {line_number}: invalid section number under chapter {chapter}: {title}")
         elif level == 5 and section:
-            match = re.match(r"^(\d+)\.(\d+)\.(\d+)\s+", title)
-            if not match or f"{match.group(1)}.{match.group(2)}" != section:
+            match = re.match(r"^(\d+)\.(\d+)\.(\d+)\.?\s+", title)
+            if match and f"{match.group(1)}.{match.group(2)}" != section:
                 errors.append(f"line {line_number}: subsection number does not match section {section}: {title}")
+            elif not match and re.match(r"^\d+\.(?:\d+\.){0,2}\d*\s+", title):
+                errors.append(f"line {line_number}: invalid subsection number under section {section}: {title}")
 
 
 def read_headers(path: Path) -> tuple[list[str], list[dict[str, str]]]:

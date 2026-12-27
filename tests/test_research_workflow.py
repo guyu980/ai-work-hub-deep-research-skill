@@ -27,6 +27,31 @@ class ResearchWorkflowTests(unittest.TestCase):
         return self.run_script("init_deep_research.py", "--workspace-root", self.root,
                                "--industry", "Example", "--date", "2026-01-01", *args)
 
+    def test_named_examples_and_parent_scopes(self):
+        problems = []
+        validation.validate_heading_numbers([
+            (3, "2. Markets", 1), (4, "A buyer", 2), (4, "A supplier", 3),
+            (4, "2.3. Software", 4), (5, "Operator experience", 5),
+            (5, "2.3.1 Costs", 6), (3, "Appendix", 7), (4, "1.1 Data", 8),
+            (2, "Other findings", 9), (4, "3.4 Detail", 10)
+        ], problems)
+        self.assertEqual(problems, [])
+
+    def test_misnumbered_explicit_children_still_fail(self):
+        problems = []
+        validation.validate_heading_numbers([
+            (3, "2. Market", 1), (4, "3.1 Offer", 2), (4, "2.1 Prices", 3),
+            (5, "2.7.1 Units", 4), (5, "2.1 Wrong depth", 5),
+            (4, "2.3.4 Wrong level", 6)
+        ], problems)
+        self.assertEqual([p.split(":")[0] for p in problems], ["line 2", "line 4", "line 5", "line 6"])
+
+    def test_sources_and_evidence_heading(self):
+        report = self.root / "research.md"
+        report.write_text("# 研究\n\n## 投资判断\n一项判断。\n## 附录 资料与证据边界\n[公告](https://example.org)")
+        run = self.run_script("validate_research.py", "--report", report)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_minimal_initializer_and_no_overwrite(self):
         self.assertEqual(self.init().returncode, 0)
         files = [p for p in self.root.rglob("*") if p.is_file()]
