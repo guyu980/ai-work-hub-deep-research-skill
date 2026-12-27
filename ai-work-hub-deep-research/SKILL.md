@@ -19,6 +19,8 @@ Read useful existing studies before creating a new report. Compare the decision 
 
 When revisiting a prior expectation, recover what the dated study expected, including the segment, timing or prerequisites it specified. Compare subsequent observations on the same basis. If only an intermediate step has occurred, update that part of the explanation and leave the eventual outcome open. Where the evidence changes a premise, use the revised assumption in the current comparison or model and explain which conditions it applies to.
 
+For a follow-up study, locate the latest complete edition and any earlier forecast using the workspace’s retrieval tools when available. Read the underlying evidence at the forecast date and at the outcome date. Name the shared buyer, task or economic constraint before transferring a result from another case. Keep superseded numbers attached to their edition.
+
 ## Decide What Deserves Space
 
 Start with [the editorial workflow](references/editorial-workflow.md). Identify the most consequential disagreement and the observation that would distinguish the explanations. Work through one concrete buyer, transaction or technical input, then change a material condition. Explain who would choose differently and how far the result travels. Reconcile that bottom-up view with independent evidence on market structure. Allocate depth according to what could change the finding.
@@ -93,7 +95,7 @@ Place each visual beside the claim it explains and keep local assets portable wi
 
 ## Acceptance
 
-Replace the initial outline and check the actual reader copy. For reports created with the initializer, finish the matching research state after substantive review. Set status to completed and point report and html to the reviewed edition relative to the theme or project root. Keep the actual research cutoff. Pass --state with that file to the final validation command below. This checks the paths and status before downstream retrieval. Leave an interrupted study in progress and resume it in place.
+Use descriptive headings for individual examples. Where decimal numbers are used, match the parent section. Replace the initial outline and check the actual reader copy. For reports created with the initializer, finish the matching research state after substantive review. Set status to completed and point report and html to the reviewed edition relative to the theme or project root. Keep the actual research cutoff. Pass --state with that file to the final validation command below. This checks the paths and status before downstream retrieval. Leave an interrupted study in progress and resume it in place.
 
 ```bash
 python3 <skill_dir>/scripts/render_report.py --input "<report.md>" --output "<report.html>" --title "<title>" --subtitle "<decision context>"
